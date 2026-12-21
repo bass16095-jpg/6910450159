@@ -1,39 +1,44 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int gcd(int a, int b)
+{
+    int max = 1;
 
-int c = 10;
-int add (int a, int b){
-    a = a*c;
-    int result = a+b ;
-    return result;
+    for (int i = 1; i <= a && i <= b; i++) 
+    {
+        if (a % i == 0 && b % i == 0) 
+        {
+            max = i;
+        }
+    }
+
+    return max;
 }
-//void printLine(int n);
 
-//int factorial (int n ){
-    //int fac = 1 ;
-    //for (int i=1 ; i<= 5; i++){
-        //fac *= i;
-//    }
-//}
 int main()
 {
-    //char line [20] = "";
-    //printf("Enter string1: ");
-    //fgets(line, 20, stdin);
-    //printf("Enter string2: ");
+    char input[20];
 
-    //int a = atoi(line);
-    //printf("int %d\n", a);
-    
-{
-    int a = 3;
-    int x = add (a, 4);
-    printf("x = %d,a = %d\n", x, a);
-}
-}
-//void printLine(int n){
-    //for (int i =0; i < n; i++);
-    
+    fgets(input, 20, stdin);
+    int a = atoi(input);
 
-//}
+    fgets(input, 20, stdin);
+    int b = atoi(input);
+
+    int result = gcd(a, b);
+
+    a = a / result;
+    b = b / result;
+
+    if (b == 1) 
+    {
+        printf("= %d\n", a);
+    }
+    else 
+    {
+        printf("= %d/%d\n", a, b);
+    }
+
+    return 0;
+}
